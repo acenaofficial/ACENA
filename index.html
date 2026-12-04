@@ -1,135 +1,418 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ACENA OFFICIAL | QR Scanner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090c">
+<title>ACENA OFFICIAL | Connect With Me</title>
+<meta name="description" content="Connect with ACENA OFFICIAL on all social media platforms.">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif;padding:20px}
+:root{
+  --silver:#e4e7eb;
+  --silver2:#aeb5bf;
+  --silver3:#747d89;
+  --black:#08090c;
+  --panel:#15171c;
+  --line:#454b55;
+}
+body{
+  margin:0;
+  padding:0 15px 30px;
+  background:
+    radial-gradient(ellipse at top,#30343c 0%,#101216 45%,#07080a 100%);
+  color:var(--silver);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
 main{max-width:480px;margin:auto}
-header{text-align:center;padding:25px 0}
-.logo{font-size:38px;color:#e8c36b;font-weight:bold;letter-spacing:4px}
-.sub{color:#b9a16d;font-size:12px;letter-spacing:3px}
-h2{color:#e8c36b;font-size:19px}
-.card{background:linear-gradient(145deg,#211c12,#111);border:1px solid #725a2d;border-radius:17px;padding:20px;margin:15px 0;text-align:center}
-button{background:#c6a45a;color:#100d07;border:0;padding:13px 17px;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer;margin:5px}
-button.secondary{background:#292319;color:#e8c36b;border:1px solid #80652f}
-#qrcode{background:white;padding:12px;width:max-content;margin:18px auto;border-radius:10px}
-#reader{width:100%;overflow:hidden;border-radius:12px}
-.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.links a{display:block;text-decoration:none;color:#f3dfb1;background:#201b11;border:1px solid #70562a;border-radius:10px;padding:15px 5px;font-size:14px}
-.contact{padding:12px;border-bottom:1px solid #403522;color:#e9d6a9}
-small{color:#aaa}
-input{padding:12px;width:100%;background:#171717;color:white;border:1px solid #80652f;border-radius:9px}
-footer{text-align:center;color:#888;font-size:12px;padding:25px}
+.cover{
+  height:185px;
+  background:linear-gradient(135deg,#444a54,#171a20 55%,#08090c);
+  border-bottom:1px solid #777f89;
+  border-radius:0 0 22px 22px;
+  position:relative;
+  box-shadow:0 8px 30px #000;
+}
+.cover:after{
+  content:"ACENA OFFICIAL";
+  position:absolute;
+  top:45px;left:0;right:0;
+  text-align:center;
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:5px;
+  color:#dce0e6;
+  text-shadow:0 2px 15px #fff6;
+}
+.profile-wrap{
+  position:relative;
+  margin-top:-82px;
+  text-align:center;
+}
+.profile{
+  width:158px;height:158px;
+  object-fit:cover;
+  border-radius:50%;
+  padding:6px;
+  background:linear-gradient(135deg,#fff,#777f89,#f4f5f7,#606873);
+  border:2px solid #c6cbd2;
+  box-shadow:0 0 15px #dce0e655,0 0 35px #8f98a655;
+}
+.name{
+  font-size:28px;
+  font-weight:bold;
+  letter-spacing:4px;
+  margin:14px 0 5px;
+  color:#f0f2f5;
+}
+.subtitle{
+  color:#b9c0ca;
+  letter-spacing:3px;
+  font-size:12px;
+}
+.bio{
+  color:#aeb5bf;
+  font-size:14px;
+  margin:12px 0 25px;
+}
+.card{
+  background:linear-gradient(145deg,#1d2026,#101216);
+  border:1px solid #555d68;
+  border-radius:18px;
+  padding:20px 16px;
+  margin:17px 0;
+  text-align:center;
+  box-shadow:0 8px 24px #0008,inset 0 1px #ffffff12;
+}
+h2{
+  color:#e3e6eb;
+  font-size:19px;
+  margin:0 0 12px;
+  letter-spacing:1px;
+}
+small{color:#aeb5bf;line-height:1.7}
+.social-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-top:18px;
+}
+.social{
+  min-height:76px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+  text-decoration:none;
+  color:#f1f3f6;
+  background:linear-gradient(145deg,#292d34,#101216);
+  border:1px solid #929aa5;
+  border-radius:15px;
+  box-shadow:0 3px 10px #0008;
+  transition:.2s;
+}
+.social i{font-size:26px}
+.social span{font-size:10px;color:#c1c7d0}
+.social:active{transform:scale(.94);background:#454b55}
+.btn{
+  display:inline-block;
+  width:100%;
+  border:1px solid #e1e5eb;
+  border-radius:12px;
+  padding:14px;
+  margin-top:12px;
+  color:#08090c;
+  background:linear-gradient(135deg,#fff,#aeb5bf,#e5e8ed);
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.btn.dark{
+  background:linear-gradient(135deg,#343941,#15171c);
+  color:#edf0f4;
+  border-color:#8e96a1;
+}
+.btn:active{transform:scale(.98)}
+#qrcode{
+  background:white;
+  padding:12px;
+  width:max-content;
+  margin:18px auto;
+  border-radius:12px;
+  min-height:20px;
+}
+#reader{
+  width:100%;
+  overflow:hidden;
+  border-radius:12px;
+  margin-top:12px;
+}
+#reader:empty{display:none}
+#result{
+  color:#e5e8ed;
+  overflow-wrap:anywhere;
+  font-size:13px;
+}
+.contact{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  padding:13px 8px;
+  border-bottom:1px solid #454b55;
+  color:#dfe3e9;
+}
+.contact i{width:23px;color:#c7cdd5}
+.contact a{color:#e1e5eb;text-decoration:none}
+footer{
+  text-align:center;
+  color:#939ba6;
+  font-size:12px;
+  padding:25px 5px;
+  letter-spacing:1px;
+}
+@media(max-width:350px){
+  .social-grid{grid-template-columns:repeat(3,1fr)}
+  .profile{width:135px;height:135px}
+}
 </style>
 </head>
+
 <body>
 <main>
-<header>
-<div class="logo">ACENA</div>
-<h2>ACENA OFFICIAL</h2>
-<div class="sub">SMART SOCIAL MEDIA WORLD</div>
-<p><small>আমার সকল সোশ্যাল মিডিয়া এক জায়গায়</small></p>
+
+<div class="cover"></div>
+
+<header class="profile-wrap">
+  <img class="profile"
+       src="acenaofficial.jpg"
+       alt="ACENA OFFICIAL Profile"
+       onerror="this.style.display='none'">
+  <div class="name">ACENA</div>
+  <div class="subtitle">OFFICIAL • DIGITAL IDENTITY</div>
+  <p class="bio">আমার সকল সোশ্যাল মিডিয়া এক জায়গায়</p>
 </header>
 
 <section class="card">
-<h2>আমার QR কোড</h2>
-<p><small>স্ক্যান করে আমার সব অ্যাকাউন্ট দেখুন</small></p>
-<div id="qrcode"></div>
-<button onclick="downloadQR()">QR কোড ডাউনলোড</button>
+  <h2><i class="fa-solid fa-share-nodes"></i> MY SOCIAL MEDIA</h2>
+  <small>Connect With Me On All Platforms</small>
+
+  <div class="social-grid">
+    <a class="social" href="https://facebook.com/acenaofficial" target="_blank" rel="noopener">
+      <i class="fa-brands fa-facebook-f"></i><span>Facebook</span>
+    </a>
+    <a class="social" href="https://instagram.com/acenaofficial" target="_blank" rel="noopener">
+      <i class="fa-brands fa-instagram"></i><span>Instagram</span>
+    </a>
+    <a class="social" href="https://youtube.com/@acenaofficial" target="_blank" rel="noopener">
+      <i class="fa-brands fa-youtube"></i><span>YouTube</span>
+    </a>
+    <a class="social" href="https://wa.me/qr/VQC2OFZRAJETB1" target="_blank" rel="noopener">
+      <i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span>
+    </a>
+    <a class="social" href="https://www.tiktok.com/@acenaofficial" target="_blank" rel="noopener">
+      <i class="fa-brands fa-tiktok"></i><span>TikTok</span>
+    </a>
+    <a class="social" href="https://x.com/acenaofficial" target="_blank" rel="noopener">
+      <i class="fa-brands fa-x-twitter"></i><span>X</span>
+    </a>
+    <a class="social" href="https://threads.com/@acenaofficial" target="_blank" rel="noopener">
+      <i class="fa-brands fa-threads"></i><span>Threads</span>
+    </a>
+    <a class="social" href="https://pin.it/6GzwKI5KG" target="_blank" rel="noopener">
+      <i class="fa-brands fa-pinterest-p"></i><span>Pinterest</span>
+    </a>
+    <a class="social" href="https://t.me/acenaofficial" target="_blank" rel="noopener">
+      <i class="fa-brands fa-telegram"></i><span>Telegram</span>
+    </a>
+    <a class="social" href="mailto:acenaofficial@gmail.com">
+      <i class="fa-solid fa-envelope"></i><span>Email</span>
+    </a>
+  </div>
 </section>
 
 <section class="card">
-<h2>QR কোড স্ক্যানার</h2>
-<p><small>ক্যামেরা চালু করে QR কোড স্ক্যান করুন</small></p>
-<div id="reader"></div>
-<button onclick="startScanner()">ক্যামেরা চালু করুন</button>
-<button class="secondary" onclick="stopScanner()">বন্ধ করুন</button>
-<p id="result"></p>
+  <h2><i class="fa-solid fa-address-card"></i> SAVE MY CONTACT</h2>
+  <small>এক ক্লিকেই আমার কন্টাক্ট ফোনে সেভ করুন</small>
+  <button class="btn" onclick="saveContact()">
+    <i class="fa-solid fa-user-plus"></i> Save Contact
+  </button>
 </section>
 
 <section class="card">
-<h2>আমার সোশ্যাল মিডিয়া</h2>
-<div class="links">
-<a href="https://facebook.com/acenaofficial" target="_blank">Facebook</a>
-<a href="https://instagram.com/acenaofficial" target="_blank">Instagram</a>
-<a href="https://youtube.com/@acenaofficial" target="_blank">YouTube</a>
-<a href="https://wa.me/qr/VQC2OFZRAJETB1" target="_blank">WhatsApp</a>
-<a href="https://www.tiktok.com/@acenaofficial" target="_blank">TikTok</a>
-<a href="https://x.com/acenaofficial" target="_blank">X (Twitter)</a>
-<a href="https://threads.com/@acenaofficial" target="_blank">Threads</a>
-<a href="https://pin.it/6GzwKI5KG" target="_blank">Pinterest</a>
-<a href="https://t.me/acenaofficial" target="_blank">Telegram</a>
-</div>
+  <h2><i class="fa-solid fa-qrcode"></i> MY QR CODE</h2>
+  <small>আমার ওয়েবসাইটে প্রবেশ করতে স্ক্যান করুন</small>
+  <div id="qrcode"></div>
+  <button class="btn" onclick="downloadQR()">
+    <i class="fa-solid fa-download"></i> Download QR Code
+  </button>
 </section>
 
 <section class="card">
-<h2>যোগাযোগের নম্বর</h2>
-<div class="contact">+880 1304-147266</div>
-<div class="contact">+880 1575-821191</div>
-<div class="contact">+880 1576-780305</div>
-<div class="contact">+880 1874-797146</div>
-<p>✉ acenaofficial@gmail.com</p>
+  <h2><i class="fa-solid fa-expand"></i> QR SCANNER</h2>
+  <small>QR Scanner বাটনে চাপ দিয়ে স্ক্যান করুন</small>
+  <div id="reader"></div>
+  <button class="btn" id="scanBtn" onclick="startScanner()">
+    <i class="fa-solid fa-qrcode"></i> QR Scanner
+  </button>
+  <button class="btn dark" id="stopBtn" onclick="stopScanner()" hidden>
+    বন্ধ করুন
+  </button>
+  <p id="result"></p>
 </section>
 
-<footer>© 2026 ACENA OFFICIAL<br>All Rights Reserved</footer>
+<section class="card">
+  <h2><i class="fa-solid fa-phone"></i> CONTACT ME</h2>
+
+  <div class="contact">
+    <i class="fa-solid fa-phone"></i>
+    <a href="tel:+8801304147266">+880 1304-147266</a>
+  </div>
+  <div class="contact">
+    <i class="fa-solid fa-phone"></i>
+    <a href="tel:+8801575821191">+880 1575-821191</a>
+  </div>
+  <div class="contact">
+    <i class="fa-solid fa-phone"></i>
+    <a href="tel:+8801576780305">+880 1576-780305</a>
+  </div>
+  <div class="contact">
+    <i class="fa-solid fa-phone"></i>
+    <a href="tel:+8801874797146">+880 1874-797146</a>
+  </div>
+  <div class="contact">
+    <i class="fa-solid fa-envelope"></i>
+    <a href="mailto:acenaofficial@gmail.com">acenaofficial@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 ACENA OFFICIAL<br>
+  ALL RIGHTS RESERVED
+</footer>
+
 </main>
 
 <script>
 const siteURL="https://acenaofficial.github.io/ACENA/";
 
 new QRCode(document.getElementById("qrcode"),{
- text:siteURL,width:200,height:200,
- colorDark:"#000000",colorLight:"#ffffff",
- correctLevel:QRCode.CorrectLevel.H
+  text:siteURL,
+  width:190,
+  height:190,
+  colorDark:"#08090c",
+  colorLight:"#ffffff",
+  correctLevel:QRCode.CorrectLevel.H
 });
 
 function downloadQR(){
- const canvas=document.querySelector("#qrcode canvas");
- if(!canvas){alert("QR তৈরি হচ্ছে, একটু অপেক্ষা করুন");return}
- const a=document.createElement("a");
- a.download="ACENA-OFFICIAL-QR.png";
- a.href=canvas.toDataURL("image/png");
- a.click();
+  const canvas=document.querySelector("#qrcode canvas");
+  if(!canvas){
+    alert("QR Code তৈরি হচ্ছে। একটু অপেক্ষা করুন।");
+    return;
+  }
+  const a=document.createElement("a");
+  a.download="ACENA-OFFICIAL-QR.png";
+  a.href=canvas.toDataURL("image/png");
+  a.click();
+}
+
+function saveContact(){
+  const vcard=[
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "FN:ACENA OFFICIAL",
+    "ORG:ACENA OFFICIAL",
+    "TEL;TYPE=CELL:+8801304147266",
+    "TEL;TYPE=CELL:+8801575821191",
+    "TEL;TYPE=CELL:+8801576780305",
+    "TEL;TYPE=CELL:+8801874797146",
+    "EMAIL:acenaofficial@gmail.com",
+    "URL:https://acenaofficial.github.io/ACENA/",
+    "END:VCARD"
+  ].join("\r\n");
+
+  const blob=new Blob([vcard],{type:"text/vcard;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="ACENA-OFFICIAL.vcf";
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
 let scanner=null;
+let scannedLink="";
+
 async function startScanner(){
- try{
-  if(scanner){await scanner.clear();scanner=null}
-  scanner=new Html5Qrcode("reader");
-  await scanner.start(
-   {facingMode:"environment"},
-   {fps:10,qrbox:{width:230,height:230}},
-   (decoded)=>{
-    document.getElementById("result").innerHTML=
-    "স্ক্যান সফল! <br><button onclick='openScanned()'>লিংক খুলুন</button>";
-    window.scannedLink=decoded;
-    scanner.pause();
-   },
-   ()=>{}
-  );
- }catch(e){
-  alert("ক্যামেরা চালু হয়নি। ক্যামেরার অনুমতি দিন এবং HTTPS ওয়েবসাইট ব্যবহার করুন।");
- }
+  const result=document.getElementById("result");
+  const scanBtn=document.getElementById("scanBtn");
+  const stopBtn=document.getElementById("stopBtn");
+
+  result.textContent="স্ক্যানার চালু হচ্ছে...";
+  scanBtn.disabled=true;
+
+  try{
+    scanner=new Html5Qrcode("reader");
+    await scanner.start(
+      {facingMode:"environment"},
+      {fps:10,qrbox:{width:230,height:230}},
+      async(decoded)=>{
+        scannedLink=decoded;
+        result.innerHTML="";
+        const msg=document.createElement("p");
+        msg.textContent="QR স্ক্যান সফল হয়েছে!";
+        result.appendChild(msg);
+
+        if(/^https?:\/\//i.test(scannedLink)){
+          const link=document.createElement("a");
+          link.href=scannedLink;
+          link.target="_blank";
+          link.rel="noopener";
+          link.textContent="স্ক্যান করা লিংক খুলুন";
+          link.style.color="#e4e7eb";
+          result.appendChild(link);
+        }else{
+          const value=document.createElement("p");
+          value.textContent=scannedLink;
+          result.appendChild(value);
+        }
+
+        try{await scanner.pause(true)}catch(e){}
+      },
+      ()=>{}
+    );
+    stopBtn.hidden=false;
+    result.textContent="QR কোড ক্যামেরার সামনে ধরুন।";
+  }catch(error){
+    result.textContent="স্ক্যানার চালু হয়নি। ক্যামেরার অনুমতি দিন এবং HTTPS ব্যবহার করুন।";
+    if(scanner){
+      try{await scanner.clear()}catch(e){}
+      scanner=null;
+    }
+  }
+  scanBtn.disabled=false;
 }
-function openScanned(){
- if(window.scannedLink && /^https?:\/\//i.test(window.scannedLink)){
-  window.open(window.scannedLink,"_blank");
- }else{
-  alert("এটি নিরাপদ ওয়েব লিংক নয়।");
- }
-}
+
 async function stopScanner(){
- if(scanner){
-  try{await scanner.stop();await scanner.clear()}catch(e){}
-  scanner=null;
- }
- document.getElementById("reader").innerHTML="";
+  if(scanner){
+    try{
+      await scanner.stop();
+      await scanner.clear();
+    }catch(e){}
+    scanner=null;
+  }
+  document.getElementById("reader").innerHTML="";
+  document.getElementById("result").textContent="";
+  document.getElementById("stopBtn").hidden=true;
 }
 </script>
 </body>
